@@ -6,12 +6,17 @@ class FavoritesProvider extends ChangeNotifier {
 
   List<Movie> get favorites => _favorites;
 
+
+bool isFavorite(Movie movie) {
+  return _favorites.any((m) => m.title == movie.title);
+}
+
   void addFavorite(Movie movie) {
-    if (!_favorites.contains(movie)) {
-      _favorites.add(movie);
-      notifyListeners();
-    }
+  if (!_favorites.any((m) => m.title == movie.title)) {
+    _favorites.add(movie);
+    notifyListeners();
   }
+}
 
   void clearFavorites() {
     _favorites.clear();
